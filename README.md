@@ -2,7 +2,7 @@
 ![Node.js](https://img.shields.io/badge/node.js-18+-green)
 
 # Login Automation Examples (Python & Node.js)
-[![HasData_bannner](banner.png)](https://hasdata.com/)
+[![HasData_bannner](banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=scrape-website-with-login-python&utm_content=login-examples-readme)
 
 This repository contains practical login automation examples using **Python** and **Node.js**. It demonstrates how to handle different authentication flows: from basic form submissions to CSRF-protected logins and browser automation with Selenium, Puppeteer, SeleniumBase and Playwright.
 
@@ -163,7 +163,7 @@ Demonstrates how to handle cookies during login. This is useful for keeping the 
 
 ## Disclaimer
 
-These examples are for **educational purposes** only. Learn more about [the legality of web scraping]("https://hasdata.com/blog/is-web-scraping-legal").
+These examples are for **educational purposes** only. Learn more about [the legality of web scraping](https://hasdata.com/blog/is-web-scraping-legal?utm_source=github&utm_medium=syndication&utm_campaign=scrape-website-with-login-python&utm_content=login-examples-readme).
 
 
 
