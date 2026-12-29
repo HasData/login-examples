@@ -161,6 +161,8 @@ Demonstrates how to handle cookies during login. This is useful for keeping the 
 
 
 
+These examples come from the HasData team. HasData is a web scraping API for high-volume structured data, with [ready APIs for more than 30 sources](https://hasdata.com/apis/?utm_source=github&utm_medium=syndication&utm_campaign=scrape-website-with-login-python&utm_content=login-examples-readme-link) under one key.
+
 ## Disclaimer
 
 These examples are for **educational purposes** only. Learn more about [the legality of web scraping](https://hasdata.com/blog/is-web-scraping-legal?utm_source=github&utm_medium=syndication&utm_campaign=scrape-website-with-login-python&utm_content=login-examples-readme).
