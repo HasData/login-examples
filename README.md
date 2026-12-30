@@ -1,5 +1,5 @@
 ![Python](https://img.shields.io/badge/python-3.10+-blue)
-![Node.js](https://img.shields.io/badge/node.js-18+-green)
+![Node.js](https://img.shields.io/badge/node.js-22.12+-green)
 
 # Login Automation Examples (Python & Node.js)
 [![HasData_bannner](banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=scrape-website-with-login-python&utm_content=login-examples-readme)
@@ -23,7 +23,7 @@ This repository contains practical login automation examples using **Python** an
 
 ## Requirements
 
-**Python 3.10+** or **Node.js 18+**
+**Python 3.10+** or **Node.js 22.12+**
 
 ### Python Setup
 
@@ -48,11 +48,15 @@ Includes:
 * `axios`
 * `puppeteer`
 * `playwright`
+* `cheerio`
+* `tough-cookie`
+* `axios-cookiejar-support`
 
 Command:
 
 ```bash
-npm install axios puppeteer playwright
+npm install axios puppeteer playwright cheerio tough-cookie axios-cookiejar-support
+npx playwright install chromium
 ```
 
 ## Project Structure
@@ -60,7 +64,7 @@ npm install axios puppeteer playwright
 ```
 login-examples/
 │
-├── python/
+├── Python/
 │   ├── simple_login_get.py
 │   ├── simple_login_post.py
 │   ├── csrf_token_login.py
@@ -69,8 +73,8 @@ login-examples/
 │   ├── session_persistence.py
 │   ├── cookie_handling.py
 │
-├── nodejs/
-│   ├── simple_login.js
+├── NodeJS/
+│   ├── simple_login_get.js
 │   ├── simple_login_post.js
 │   ├── csrf_token_login.js
 │   ├── puppeteer_login.js
@@ -104,10 +108,11 @@ Shows how to handle CSRF tokens during login. It extracts the CSRF token from th
 
 | Description                  | Python                                                                                    | Node.js                                                                                                                                        |
 | ---------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **GET login page**           | `resp = session.get(login_url)`<br>`resp.raise_for_status()`                              | `const getResp = await axios.get(loginUrl, { withCredentials: true });`                                                                        |
+| **Create session**           | `session = requests.Session()`                                                            | `const jar = new tough.CookieJar();`<br>`const client = wrapper(axios.create({ jar }));`                                                       |
+| **GET login page**           | `resp = session.get(login_url)`<br>`resp.raise_for_status()`                              | `const getResp = await client.get(loginUrl);`                                                                                                  |
 | **Extract CSRF token**       | `csrf_token = soup.select_one("input[name='_token']")['value']`                           | `const $ = cheerio.load(getResp.data);`<br>`const csrf = $('input[name="_token"]').attr('value');`                                             |
-| **POST credentials + token** | `session.post(login_url, data=payload)`<br>`post_resp.raise_for_status()`                 | `await axios.post(loginUrl, payload.toString(), { headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, withCredentials: true });` |
-| **GET protected page**       | `protected = session.get(protected_url)`<br>`protected.raise_for_status()`                | `const protectedResp = await axios.get(protectedUrl, { withCredentials: true });`                                                              |
+| **POST credentials + token** | `session.post(login_url, data=payload)`<br>`post_resp.raise_for_status()`                 | `await client.post(loginUrl, payload.toString(), { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });`                      |
+| **GET protected page**       | `protected = session.get(protected_url)`<br>`protected.raise_for_status()`                | `const protectedResp = await client.get(protectedUrl);`                                                                                        |
 
 
 ### Selenium/Puppeteer Login
@@ -155,7 +160,7 @@ Demonstrates how to handle cookies during login. This is useful for keeping the 
 | Description            | Python                                                    | Node.js                                                                                                 |
 | ---------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | **Save Cookies**       | `import pickle` <br> `pickle.dump(session.cookies, f)`    | `const fs = require('fs');` <br> `fs.writeFileSync(COOKIE_FILE, JSON.stringify(await jar.serialize()))` |
-| **Load Cookies**       | `pickle.load(f)`                                          | `const data = fs.readFileSync(COOKIE_FILE);` <br> `await jar.deserialize(data)`                         |
+| **Load Cookies**       | `pickle.load(f)`                                          | `const data = JSON.parse(fs.readFileSync(COOKIE_FILE));` <br> `await tough.CookieJar.deserialize(data, jar.store)` |
 | **Save Cookies File**  | `pickle.dump(session.cookies, open('cookies.pkl', 'wb'))` | `fs.writeFileSync('cookies.json', JSON.stringify(await jar.serialize()))`                               |
 | **Reuse Cookies File** | `load_cookies(session, 'cookies.pkl')`                    | `await loadCookies()`                                                                                   |
 

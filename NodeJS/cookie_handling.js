@@ -19,7 +19,8 @@ async function saveCookies() {
 async function loadCookies() {
   if (!fs.existsSync(COOKIE_FILE)) return false;
   const data = JSON.parse(fs.readFileSync(COOKIE_FILE));
-  await jar.deserialize(data);
+  // Load the saved cookies into the store of the jar the client already uses
+  await tough.CookieJar.deserialize(data, jar.store);
   console.log(`Loaded cookies from ${COOKIE_FILE}`);
   return true;
 }
